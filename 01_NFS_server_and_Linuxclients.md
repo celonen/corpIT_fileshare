@@ -28,32 +28,32 @@ ping <your_server_ip_address> [i.e. ping 192.168.56.10]
 
 
 # Enable permanent ip address by typing these commands in the Virtualbox terminal:
-sudo nmcli connection modify "enp0s3" ipv4.addresses <your_ip_address>/<CIDR-notation> [i.e. sudo nmcli connection modify "enp0s3" ipv4.addresses 192.168.56.10/24]
+sudo nmcli connection modify "enp0s3" ipv4.addresses <server_ip_address>/<CIDR-notation> [i.e. sudo nmcli connection modify "enp0s3" ipv4.addresses 192.168.56.10/24]
 sudo nmcli connection modify "enp0s3" ipv4.gateway <192.168.56.10.1>
 sudo nmcli connection modify "enp0s3" ipv4.dns <"192.168.56.10.11 192.168.56.10.13">
 sudo nmcli connection modify "enp0s3" ipv4.method manual
 sudo nmcli connection up "enp0s3"
 
 # Change hostname:
-sudo hostnamectl set-hostname <your_server_name>
+sudo hostnamectl set-hostname <server_name>
 
 # Document your permanent ip address and VM name:
 sudo nano /etc/hosts <enter>
 
 # Type your ip address and VM name, save (by pressing CTRL + O) and then exit the file (by pressing CTRL + X):
-<your_ip_address> (tab) <your_vm_server_name> [i.e. 192.168.56.10	corp_server]
+<server_ip_address> (tab) <server_name> [i.e. 192.168.56.10	corp_server]
 
-# Open your Command Prompt terminal on your host computer and ping your server ip address:
-ping <your_server_ip_address>
+# Open the Command Prompt terminal on your host computer and ping your server's ip address:
+ping <server_ip_address>
 ```
 
 Repeat the same steps for each client, but replace your `server ip address and name` with your `clients ip addresses and names`. Ensure that your clients ip addresses has the same gateway (the same first three digits), but unique last two digits). [i.e. server = 192.168.56.10, client1 = 192.168.56.11, client2 = 192.168.56.12] 
 
 ## 3. Configure SSH
-In your servers Virtualbox terminal, type `nano ~/.ssh/config` and press <enter>. When you're inside the file type your `hostname`, `user`, and `port`. Press `CTRL + O` to save and `CTRL + X` to close the file.
+In your server's Virtualbox terminal, type `nano ~/.ssh/config` and press `enter`. When you're inside the file type your `hostname`, `user`, and `port`. Press `CTRL + O` to save and `CTRL + X` to close the file.
 
 ## 4. Change the newly cloned VM's name
-Type `nano ~/.bashrc` and press <enter>. Replace your old VM:s name with your new <server_name> inside the PS1 line. Press `CTRL + O` to save and `CTRL + X` to close the file.
+In your server's Virtualbox terminal, type `nano ~/.bashrc` and press `enter`. Replace your old VM's name with your new <server_name> inside the PS1 line. Press `CTRL + O` to save and `CTRL + X` to close the file.
 
 ## 5. Run the following command in the VirtualBox terminal to view your updated name
 
@@ -70,14 +70,15 @@ VBoxManage modifyvm <your_server_name> --graphicscontroller vmsvga --accelerate3
 
 ## 7. To verify that your VM is modified, type the following command
 
-`VBoxManage showinfo <your_VM_name> | grep -Ei 'memory|cpus|vram'`
+`VBoxManage showinfo <your_server_name> | grep -Ei 'memory|cpus|vram'`
 
 ## 8. Start your machine without the GUI and the new settings enabled 
 Log out and type the following command in the Git Bash terminal on your host computer:
 
-`VBoxManage startvm <your_VM_name> --type headless`
+`VBoxManage startvm <your_server_name> --type headless`
 
-## 9. SSH into your new VM from your host computers Git Bash terminal or SuperPuTTy's terminal by typing the following command
+## 9. SSH into your new VM 
+Open either your host computers Git Bash terminal or SuperPuTTy's terminal and type the following command:
 
 `ssh <your_server_name>`
 
@@ -95,19 +96,20 @@ Log out and type the following command in the Git Bash terminal on your host com
  
 ## 13. Verify that it worked by typing the following command
 
-`sudo systemctl status nfs-server` [it's okay if the status is <i>exited</i>, but it should be <i>activated</i>.]
+`sudo systemctl status nfs-server` [It's okay if the status is <i>exited</i>, but it should be <i>activated</i>]
 
 ## 14. To set up NFS, type the following commands
 
 ```bash
 cd /srv/
-sudo mkdir -p nfs/share
+sudo mkdir -p /srv/nfs/share
+sudo chown $USER:$USER /srv/nfs/share
 ls
 tree .
 sudo nano /etc/exports
 
-# Inside the file type the following, then press CTRL + O to save and CTRL + X to close the file:
-/srv/nfs/share <your_clients_ip_adress>/<your_clients_cidre_notation>(rw,sync,no_subtree_check) [i.e. /srv/nfs/share 192.168.56.11/24(rw,sync,no_subtree_check)]
+# Inside the file, type the command below, then press CTRL + O to save and CTRL + X to close the file:
+/srv/nfs/share <your_client_ip_adress>/<your_client_CIDR-notation>(rw,sync,no_subtree_check) [i.e. /srv/nfs/share 192.168.56.11/24(rw,sync,no_subtree_check)]
 ```
 
 ## 15. Export the settings by typing the following command in the terminal
@@ -118,7 +120,8 @@ sudo nano /etc/exports
 
 `sudo exportfs -v`
 
-## 17. Allow SSH in your firewall settings (this is needed to be able to mount the clients) by typing the following commands
+## 17. Allow SSH in your firewall settings 
+This is needed to be able to mount your clients. In your chosen terminal, type the following commands:
 
 ```bash
 sudo firewall-cmd --permanent --add-service=nfs
@@ -142,7 +145,7 @@ ls
 ## 20. Mount your client to the shared NFS directory by typing the following commands
 
 ```bash
-sudo mount -t nfs <your_server_ip_address>:/<your_server_nfs_path> <your_clients_mnt_path> [i.e. sudo mount -t nfs 192.168.56.10:/srv/nfs/share /mnt/share]
+sudo mount -t nfs <your_server_ip_address>:/<your_server_nfs_path> <your_client_mnt_path> [i.e. sudo mount -t nfs 192.168.56.10:/srv/nfs/share /mnt/share]
 cd /etc
 sudo nano fstab
 
@@ -159,10 +162,10 @@ Start with the server by typing these commands inside the srv directory:
 ```bash 
 sudo groupadd -g 2000 nfsusers 
 sudo usermod -aG nfsusers <your_username> 
-sudo chgrp -R nfsusers / srv/nfs/share 
+sudo chgrp -R nfsusers /srv/nfs/share 
 cd nfs 
 ls -l 
-sudo chmod -R 775 share 
+sudo chmod -R 775 /srv/nfs/share 
 ls -l 
 sudo chmod g+s share 
 ls -l 
@@ -188,11 +191,10 @@ nano internal_doc.txt
 Good afternoon from client1
 
 # Log out (by typing exit) and in again (by typing ssh <your_client_name>) to activate the new settings
-
 cat internal_doc.txt
 mkdir images
 
-# Switch to your servers terminal in SuperPuTTY and type these commands to view the newly created image directory:
+# Switch to your client2's terminal in SuperPuTTY and type these commands to view the newly created image directory:
 ls
 cat internal_doc.txt  
 ```
