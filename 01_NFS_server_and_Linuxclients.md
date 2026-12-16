@@ -1,5 +1,5 @@
-# Instruction Manual: Clone NFS-server and Linux-clients manually
-Make sure all you Vm:s are shutdown before you begin cloning.
+# Instruction Manual - Clone NFS server and Linux clients manually
+Make sure all your Vm:s are shutdown before you begin cloning.
 
 ## 1. Clone 1 server and 2 clients 
 Open the Git Bash terminal in your host computer and type the following commands:
@@ -50,12 +50,12 @@ ping <server_ip_address>
 Repeat the same steps for each client, but replace your `server ip address and name` with your `clients ip addresses and names`. Ensure that your clients ip addresses has the same gateway (the same first three digits), but unique last two digits). [i.e. server = 192.168.56.10, client1 = 192.168.56.11, client2 = 192.168.56.12] 
 
 ## 3. Configure SSH
-In your server's Virtualbox terminal, type `nano ~/.ssh/config` and press `enter`. When you're inside the file type your `hostname`, `user`, and `port`. Press `CTRL + O` to save and `CTRL + X` to close the file.
+In your server's Virtualbox terminal, type `nano ~/.ssh/config` and press `enter`. When you're inside the file, type your `hostname`, `user`, and `port`. Press `CTRL + O` to save and `CTRL + X` to close the file.
 
 ## 4. Change the newly cloned VM's name
 In your server's Virtualbox terminal, type `nano ~/.bashrc` and press `enter`. Replace your old VM's name with your new <server_name> inside the PS1 line. Press `CTRL + O` to save and `CTRL + X` to close the file.
 
-## 5. Run the following command in the VirtualBox terminal to view your updated name
+## 5. To view your updated name, type the following in the VirtualBox terminal
 
 `source ~/.bashrc`
 
@@ -90,7 +90,7 @@ Open either your host computers Git Bash terminal or SuperPuTTy's terminal and t
 
 `sudo dnf install -y nfs-utils`
 
-## 12. Create a symlink and enable nfs-server features by typing the following command
+## 12. Create a symlink and enable nfs-server features by typing the following
 
 `sudo systemctl enable --now nfs-server` 
  
@@ -142,7 +142,7 @@ cd /mnt/
 ls 
 ```
  
-## 20. Mount your client to the shared NFS directory by typing the following commands
+## 20. Mount your client to the shared NFS directory by typing the following
 
 ```bash
 sudo mount -t nfs <your_server_ip_address>:/<your_server_nfs_path> <your_client_mnt_path> [i.e. sudo mount -t nfs 192.168.56.10:/srv/nfs/share /mnt/share]
@@ -156,7 +156,7 @@ cd /mnt/nfs
 ls -l
 ```
 
-## 21. Add group access so that both the server and clients can edit the shared files live 
+## 21. Add group access so that both the server and clients can edit the shared files 
 Start with the server by typing these commands inside the srv directory:
 
 ```bash 
