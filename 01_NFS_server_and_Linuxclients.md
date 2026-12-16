@@ -1,4 +1,4 @@
-# Instruction Manual - Clone NFS server and Linux-clients manually
+# Instruction Manual: Clone NFS-server and Linux-clients manually
 Make sure all you Vm:s are shutdown before you begin cloning.
 
 ## 1. Clone 1 server and 2 clients 
@@ -8,7 +8,7 @@ Open the Git Bash terminal in your host computer and type the following commands
 VBoxManage list vms
 
 # Copy the name of the VM you want to clone and paste it in this command:
-VBoxManage clonevm <VM_name> --name corp_server --register
+VBoxManage clonevm <"source_VM"> --name <"cloned_VM"> --basefolder <"your_path"> [i.e. "C:\VirtualBox VMs\Cloned VM"] --register
 
 # Verify that your new VM exist:
 VBoxManage list vms
@@ -29,8 +29,8 @@ ping <your_server_ip_address> [i.e. ping 192.168.56.10]
 
 # Enable permanent ip address by typing these commands in the Virtualbox terminal:
 sudo nmcli connection modify "enp0s3" ipv4.addresses <server_ip_address>/<CIDR-notation> [i.e. sudo nmcli connection modify "enp0s3" ipv4.addresses 192.168.56.10/24]
-sudo nmcli connection modify "enp0s3" ipv4.gateway <192.168.56.10.1>
-sudo nmcli connection modify "enp0s3" ipv4.dns <"192.168.56.10.11 192.168.56.10.13">
+sudo nmcli connection modify "enp0s3" ipv4.gateway <192.168.56.1>
+sudo nmcli connection modify "enp0s3" ipv4.dns <"192.168.56.11 192.168.56.13">
 sudo nmcli connection modify "enp0s3" ipv4.method manual
 sudo nmcli connection up "enp0s3"
 
