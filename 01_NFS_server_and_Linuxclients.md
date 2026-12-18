@@ -130,7 +130,7 @@ sudo firewall-cmd --info-service=nfs
 ```
 
 ## 18. Install nfs utils on your clients
-Log out and ssh into your client from your host computers Git Bash terminal or open a new terminal in SuperPuTTy and ssh into your client. Type the following command:
+Log out and ssh into your client from either your host computers Git Bash terminal or open a new terminal in SuperPuTTy and ssh into your client. Type the following command:
 
 `sudo dnf install -y nfs-utils`
 
@@ -144,16 +144,17 @@ ls
  
 ## 20. Mount your client to the shared NFS directory by typing the following
 
-```bash sudo mount -t nfs <your_server_ip_address>:/<your_server_nfs_path> <your_client_mnt_path> [i.e. sudo mount -t nfs 192.168.56.10:/srv/nfs/corp_server/share /mnt/nfs/corp_server/share] 
-sudo reboot
-cd /etc 
-sudo nano fstab
+```bash 
+sudo mount -t nfs <your_server_ip_address>:/<your_server_nfs_path> <your_client_mnt_path> [i.e. sudo mount -t nfs 192.168.56.10:/srv/nfs/corp_server/share 
+sudo nano /etc/fstab
 
 # Make the mount permanent by typing this inside the fstab file, then press CTRL + O to save and CTRL + X to close the file:
-<your_server_ip_address>:/srv/nfs/corp_server/share /mnt/nfs/corp_server/share nfs defaults,_netdev 0 0 [i.e. 192.168.56.10:/srv/nfs/corp_server/share /mnt/nfs/corp_server/share nfs defaults,_netdev 0 0]
+<your_server_ip_address>:/srv/nfs/corp_server/share /mnt/nfs/corp_server/share nfs defaults,_netdev 0 0 [i.e. 192.168.56.10:/srv/nfs/corp_server/share /mnt/nfs/corp_server/share nfs defaults,_netdev 0 0]>
 
-cd /mnt/nfs
-ls -l
+sudo reboot
+
+# Verify mount:
+mount | grep nfs
 ```
 
 ## 21. Add group access so both the server and clients can edit the shared files 
@@ -164,9 +165,7 @@ sudo groupadd -g 2000 nfsusers
 sudo usermod -aG nfsusers <your_username> 
 sudo chgrp -R nfsusers /srv/nfs/corp_server/share 
 cd nfs 
-ls -l 
-sudo chmod -R 775 /srv/nfs/corp_server/share 
-ls -l 
+sudo chmod -R 775 /srv/nfs/corp_server/share  
 sudo chmod g+s share /srv/nfs/corp_server/share
 ls -l 
 
