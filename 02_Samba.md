@@ -1,4 +1,4 @@
-# Instruction Manual - Samba fileshare service
+# Instruction Manual - Samba cross-platform access
 
 ## 1. Install the Samba package by typing the following command
 `sudo dnf install samba`
@@ -25,7 +25,7 @@ sudo chmod -R 2770 /srv/nfs/corp_server/share
 ## 7. Add a new Samba user by typing the following command
 `sudo useradd -m <username>`
 
-## 8. Add a password to the newly created users by typing the following command
+## 8. Add a password to the newly created user by typing the following command
 `sudo passwd <username>`
 
 ## 9. Configure user and password permissions for Samba groups by typing the following commands
@@ -57,7 +57,7 @@ sudo nano /etc/samba/smb.conf
 ## 12. Restart the Samba service for it to work on Windows:
 `sudo systemctl restart smb`
 
-## 13. Open `File Explorer` on your Windows computer, go to `This PC` and type the following in the path field and press enter
-`\\corp_servers_ip_address>`
+## 13. Open `File Explorer` on your computer, go to `This PC` and type the following in the path field and press enter
+`\\corp_server_ip_address>`
 
 ## 19. Login with your Samba username and password
