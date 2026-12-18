@@ -102,18 +102,18 @@ Open either your host computers Git Bash terminal or SuperPuTTy's terminal and t
 
 ```bash
 cd /srv/
-sudo mkdir -p /srv/nfs/share
-sudo chown $USER:$USER /srv/nfs/share
+sudo mkdir -p /srv/nfs/corp_server/share
+sudo chown $USER:$USER /srv/nfs/corp_server/share
 ls
 tree .
 sudo nano /etc/exports
 
+
 # Inside the file, type the command below, then press CTRL + O to save and CTRL + X to close the file:
-/srv/nfs/share <your_client_ip_adress>/<your_client_CIDR-notation>(rw,sync,no_subtree_check) [i.e. /srv/nfs/share 192.168.56.11/24(rw,sync,no_subtree_check)]
+/srv/nfs/corp_server/share <your_client_ip_adress>/<your_client_CIDR-notation>(rw,sync,no_subtree_check) [i.e. /srv/nfs/share 192.168.56.11/24(rw,sync,no_subtree_check)]
 ```
 
 ## 15. Export the settings by typing the following command in the terminal
-
 `sudo exportfs -ra`
 
 ## 16. To verify what was exported, type the following command
@@ -137,20 +137,20 @@ Log out and ssh into your client from your host computers Git Bash terminal or o
 ## 19. Set up the shared mnt directory by typing the following commands
 
 ```bash
-sudo mkdir -p /mnt/share
+sudo mkdir -p /mnt/nfs/corp_server/share
 cd /mnt/
 ls 
 ```
  
 ## 20. Mount your client to the shared NFS directory by typing the following
 
-```bash
-sudo mount -t nfs <your_server_ip_address>:/<your_server_nfs_path> <your_client_mnt_path> [i.e. sudo mount -t nfs 192.168.56.10:/srv/nfs/share /mnt/share]
-cd /etc
+```bash sudo mount -t nfs <your_server_ip_address>:/<your_server_nfs_path> <your_client_mnt_path> [i.e. sudo mount -t nfs 192.168.56.10:/srv/nfs/corp_server/share /mnt/nfs/corp_server/share] 
+sudo reboot
+cd /etc 
 sudo nano fstab
 
 # Make the mount permanent by typing this inside the fstab file, then press CTRL + O to save and CTRL + X to close the file:
-<your_server_ip_address>:/srv/nfs/share /mnt/nfs/share nfs defaults,_netdev 0 0 [i.e. 192.168.56.10:/srv/nfs/share /mnt/nfs/share nfs defaults,_netdev 0 0]
+<your_server_ip_address>:/srv/nfs/corp_server/share /mnt/nfs/corp_server/share nfs defaults,_netdev 0 0 [i.e. 192.168.56.10:/srv/nfs/corp_server/share /mnt/nfs/corp_server/share nfs defaults,_netdev 0 0]
 
 cd /mnt/nfs
 ls -l
@@ -162,39 +162,47 @@ Start with the server by typing these commands inside the srv directory:
 ```bash 
 sudo groupadd -g 2000 nfsusers 
 sudo usermod -aG nfsusers <your_username> 
-sudo chgrp -R nfsusers /srv/nfs/share 
+sudo chgrp -R nfsusers /srv/nfs/corp_server/share 
 cd nfs 
 ls -l 
-sudo chmod -R 775 /srv/nfs/share 
+sudo chmod -R 775 /srv/nfs/corp_server/share 
 ls -l 
-sudo chmod g+s share 
+sudo chmod g+s share /srv/nfs/corp_server/share
 ls -l 
-cd share
 
 # Log out (by typing exit) and in again (by typing ssh <your_server_name>) to activate the new settings
 
-cd /srv/nfs/share
-touch internal_doc.txt
-echo "Good day from server" >> internal_doc.txt
+cd /srv/nfs/corp_server/share
+touch test.txt
+echo "Good day from server" >> test.txt
 ls -l
 
 # Open your clients terminal in SuperPuTTY and type these commands in your mnt directory:
 sudo groupadd -g 2000 nfsusers
 sudo usermod -aG nfsusers <your_username>
 ls
-cd share
+cd nfs/corp_server/share
 ls
-cat internal_doc.txt
-nano internal_doc.txt
+cat test.txt
+nano test.txt
 
-# Type this inside the internal_doc file, then press CTRL + O to save and CTRL + X to close the file:
+# Type this inside the test file, then press CTRL + O to save and CTRL + X to close the file:
 Good afternoon from client1
 
 # Log out (by typing exit) and in again (by typing ssh <your_client_name>) to activate the new settings
-cat internal_doc.txt
+cat test.txt
 mkdir images
+
+# Type this inside the test file, then press CTRL + O to save and CTRL + X to exit the file:
+Good afternoon from client1
 
 # Switch to your client2's terminal in SuperPuTTY and type these commands to view the newly created image directory:
 ls
-cat internal_doc.txt  
+nano test.txt
+
+# Type this inside the test file, the press CTRL + O to save and CTRL + X to exit the file:
+Good evening from client2
+
+# View the test file:  
+cat test.txt  
 ```
