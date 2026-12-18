@@ -110,7 +110,7 @@ sudo nano /etc/exports
 
 
 # Inside the file, type the command below, then press CTRL + O to save and CTRL + X to close the file:
-/srv/nfs/corp_server/share <your_client_ip_adress>/<your_client_CIDR-notation>(rw,sync,no_subtree_check) [i.e. /srv/nfs/share 192.168.56.11/24(rw,sync,no_subtree_check)]
+/srv/nfs/corp_server/share <your_client_ip_adress>/<your_client_CIDR-notation>(rw,sync,no_subtree_check) [i.e. /srv/nfs/corp_server/share 192.168.56.11/24(rw,sync,no_subtree_check)]
 ```
 
 ## 15. Export the settings by typing the following command in the terminal
@@ -121,7 +121,7 @@ sudo nano /etc/exports
 `sudo exportfs -v`
 
 ## 17. Allow SSH in your firewall settings 
-This is needed to be able to mount your clients. In your chosen terminal, type the following commands:
+This is needed to be able to mount your clients. In your terminal, type the following commands:
 
 ```bash
 sudo firewall-cmd --permanent --add-service=nfs
@@ -156,8 +156,8 @@ cd /mnt/nfs
 ls -l
 ```
 
-## 21. Add group access so that both the server and clients can edit the shared files 
-Start with the server by typing these commands inside the srv directory:
+## 21. Add group access so both the server and clients can edit the shared files 
+Start with the server by typing these commands inside the `srv` directory:
 
 ```bash 
 sudo groupadd -g 2000 nfsusers 
@@ -186,7 +186,7 @@ ls
 cat test.txt
 nano test.txt
 
-# Type this inside the test file, then press CTRL + O to save and CTRL + X to close the file:
+# Type this inside the test file, then press CTRL + O to save and CTRL + X to exit the file:
 Good afternoon from client1
 
 # Log out (by typing exit) and in again (by typing ssh <your_client_name>) to activate the new settings
