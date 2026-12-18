@@ -1,4 +1,4 @@
-# Instruction Manual - Samba
+# Instruction Manual - Samba fileshare service
 
 ## 1. Install the Samba package by typing the following command
 `sudo dnf install samba`
@@ -28,7 +28,7 @@ sudo chmod -R 2770 /srv/nfs/corp_server/share
 ## 8. Add a password to the newly created users by typing the following command
 `sudo passwd <username>`
 
-## 9. Create a group for Samba users by typing the following commands
+## 9. Configure user and password permissions for Samba groups by typing the following commands
 ```bash
 sudo usermod -aG smbgroup corpusers
 sudo smbpasswd -e corpusers
