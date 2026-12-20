@@ -62,9 +62,9 @@ sudo smbpasswd -e corpusers
 - Group-based file permissions
 - No passwords stored in the Git repository
 
-![Samba Configuration p.1](screenshots/samba_configuration.png)
+![Samba Configuration p.1](samba_configuration.png)
 
-![Samba Configuration p.2](screenshots/samba_conf_nano_file.png)
+![Samba Configuration p.2](samba_conf_nano_file.png)
 
 ## Windows Connection
 The network share is accessible through:
@@ -73,9 +73,9 @@ The network share is accessible through:
 
 The shared files can then be accessed through `Windows File Explorer -> This PC -> path field`.
 
-![Samba access on Windows p.1](screenshots/shared_files_samba_windows.png)
+![Samba access on Windows p.1](shared_files_samba_windows.png)
 
-![Samba access on Windows p.2](screenshots/shared_files_samba_windows2.png)
+![Samba access on Windows p.2](shared_files_samba_windows2.png)
 
 ## Verification
 The following tests are used to verify functionality:
