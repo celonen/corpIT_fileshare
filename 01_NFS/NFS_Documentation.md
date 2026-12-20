@@ -50,13 +50,13 @@ The NFS exports are applied using:
 
 This ensures that the NFS service starts automatically after a system reboot.
 
-![NFS Exports p.1](screenshots/nfs_exports1.png)
+![NFS Exports p.1](nfs_exports1.png)
 
-![NFS Exports p.2](screenshots/nfs_exports2.png)
+![NFS Exports p.2](nfs_exports2.png)
 
-![NFS Exports p.3](screenshots/nfs_exports3.png)
+![NFS Exports p.3](nfs_exports3.png)
 
-![NFS Exports p.4](screenshots/nfs_exports4.png)
+![NFS Exports p.4](nfs_exports4.png)
 
 ## NFS Clients
 The centralized shared directory is mounted on both Linux clients at:
@@ -83,7 +83,7 @@ NFS is used as the file-sharing protocol.
 
 The persistent configuration allows the clients to mount the shared directory automatically during system startup when the server is available.
 
-![NFS Client1 Mount](screenshots/nfs_client1_mount.png)
+![NFS Client1 Mount](nfs_client1_mount.png)
 
 ## Tests
 The following functional tests are performed:
@@ -132,4 +132,4 @@ Consistent user identities, group-based permissions and layered security mechani
 
 Combined with Samba, the infrastructure supports cross-platform interoperability, reduces cloud dependency and improves IT sovereignty.
 
-![NFS Filesharing](screenshots/nfs_file_sharing.png)
+![NFS Filesharing](nfs_file_sharing.png)
