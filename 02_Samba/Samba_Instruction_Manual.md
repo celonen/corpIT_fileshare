@@ -32,7 +32,6 @@ sudo chmod -R 2770 /srv/nfs/corp_server/share
 ```bash
 sudo usermod -aG smbgroup corpusers
 sudo smbpasswd -e corpusers
-sudo smbpasswd -e corpusers
 ```
 
 ## 10. Configure Samba settings for the shared folder with these commands

@@ -1,9 +1,7 @@
 # NFS Server and Linux Clients Documentation
 
 ## Objective
-Establish a centralized internal file-sharing solution for CorpIT using Network File System (NFS).
-
-The solution enables multiple Linux clients to access the same centralized storage without relying on external cloud services.
+Establish a centralized internal file-sharing solution for CorpIT using Network File System (NFS). The solution enables multiple Linux clients to access the same centralized storage without relying on external cloud services.
 
 ## Infrastructure
 
@@ -20,12 +18,10 @@ The solution enables multiple Linux clients to access the same centralized stora
 - <b>File-sharing protocol:</b> NFS
 
 ## Installation
-The virtual machines are manually deployed and configured using Oracle VirtualBox. Each virtual machine uses two network adapters:
+Static IP addresses ensure consistent communication between the server and clients. The virtual machines are manually deployed and configured using Oracle VirtualBox. Each virtual machine uses two network adapters:
 
 - NAT for internet access and software updates
 - Host-only networking for internal communication and file sharing.
-
-Static IP addresses ensure consistent communication between the server and clients.
 
 The virtual machines are started in the following order:
 
@@ -33,7 +29,7 @@ The virtual machines are started in the following order:
 2. corp_client1
 3. corp_client2
 
-The required NFS package is installed on all three Linux machines:
+The required NFS package is installed on all three Linux machines with the command:
 
 `sudo dnf install -y nfs-utils`
 
@@ -53,6 +49,14 @@ The NFS exports are applied using:
 `sudo exportfs -rav`
 
 This ensures that the NFS service starts automatically after a system reboot.
+
+![NFS Exports p.1](screenshots/nfs_exports1.png)
+
+![NFS Exports p.2](screenshots/nfs_exports2.png)
+
+![NFS Exports p.3](screenshots/nfs_exports3.png)
+
+![NFS Exports p.4](screenshots/nfs_exports4.png)
 
 ## NFS Clients
 The centralized shared directory is mounted on both Linux clients at:
@@ -79,7 +83,9 @@ NFS is used as the file-sharing protocol.
 
 The persistent configuration allows the clients to mount the shared directory automatically during system startup when the server is available.
 
-## Verification
+![NFS Client1 Mount](screenshots/nfs_client1_mount.png)
+
+## Tests
 The following functional tests are performed:
 
 - Create files from corp_server
@@ -91,14 +97,6 @@ The following functional tests are performed:
 - Verify consistent file permissions and ownership
 - Verify that unauthorized users are denied access
 - Verify persistent mounts after system reboots
-
-## Screenshots
-
-![NFS Exports](screenshots/02-nfs-exports.png)
-
-![NFS Client Mount](screenshots/04-nfs-client1-mount.png)
-
-![NFS File Sharing](screenshots/06-nfs-file-sharing.png)
 
 ## Security
 The solution implements the following security mechanisms:
@@ -133,3 +131,5 @@ NFS enables multiple clients to access the same centralized filesystem without r
 Consistent user identities, group-based permissions and layered security mechanisms provide a foundation for reliable and maintainable file sharing.
 
 Combined with Samba, the infrastructure supports cross-platform interoperability, reduces cloud dependency and improves IT sovereignty.
+
+![NFS Filesharing](screenshots/nfs_file_sharing.png)

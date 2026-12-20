@@ -1,4 +1,4 @@
-# Instruction Manual - Clone NFS server and Linux clients manually
+# Instruction Manual - Clone NFS Server and Linuxclients manually
 Make sure all your Vm:s are shutdown before you begin cloning.
 
 ## 1. Clone 1 server and 2 clients 
