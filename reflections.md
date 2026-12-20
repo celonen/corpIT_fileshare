@@ -19,9 +19,9 @@ I have chosen to keep SELinux in Enforcing mode and restrict network access usin
 - <b>Action:</b> Increased the booting time period, memory and cpus. Debugged Vagrant, added GUI and reinstalled the software. 
 - <b>Result:</b> I removed Vagrant because it was a bonus feature and not mandatory to complete the project (I still created 3 VM:s manually). 
 
-![Vagrant_debug_msg](screenshots/vagrant_debug.PNG)
+![Vagrant_debug_msg](vagrant_debug.PNG)
 
-![Vagrant_code](screenshots/vagrant_up_error_code.PNG)
+![Vagrant_code](vagrant_up_error_code.PNG)
 
 - <b>Background:</b> Originally my filesharing solution included Ansible scripts, which automated the configuration and cloning process of the 3 VM:s.
 - <b>Problem:</b> Approaching project deadline and incompleted Vagrant software installation.
