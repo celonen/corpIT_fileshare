@@ -23,7 +23,7 @@ I have chosen to keep SELinux in Enforcing mode and restrict network access usin
 
 ![Vagrant_code](screenshots/vagrant_up_error_code.PNG)
 
-- <b>Background:</b> Originally my filesharing solution included Ansible sacripts, which automated the configuration and cloning process of the 3 VM:s.
+- <b>Background:</b> Originally my filesharing solution included Ansible scripts, which automated the configuration and cloning process of the 3 VM:s.
 - <b>Problem:</b> Approaching project deadline and incompleted Vagrant software installation.
 - <b>Cause:</b> Vagrant's failed installation and network connection error. 
 - <b>Action:</b> Vagrant was needed for Ansible to work, without Vagrant there was no reason to implement Ansible.
