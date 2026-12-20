@@ -105,7 +105,7 @@ cd /srv/
 sudo mkdir -p /srv/nfs/corp_server/share
 sudo chown $USER:$USER /srv/nfs/corp_server/share
 ls
-tree .
+tree
 sudo nano /etc/exports
 
 
